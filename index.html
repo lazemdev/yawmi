@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a237e">
+<meta name="description" content="يومي — منظّم الطالب الرياضي: جدول أسبوعي، حفظ قرآن، تمارين، وإحصائيات. مجاني، بدون حساب، ويعمل بدون إنترنت.">
+<meta name="author" content="Hazem">
+<meta property="og:title" content="يومي — منظّم الطالب الرياضي">
+<meta property="og:description" content="جدول أسبوعي يتظبط لوحده، متابعة حفظ، وتمارين — في تطبيق واحد مجاني.">
+<meta property="og:image" content="assets/screenshot-app.png">
+
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="manifest" href="assets/site.webmanifest">
+
+<title>يومي — منظّم الطالب الرياضي</title>
+
+<style>
+  :root {
+    --ink: #14161f;
+    --ink-soft: #5a6072;
+    --ink-mute: #8b91a3;
+    --line: #e6e8ee;
+    --bg: #fbfbfd;
+    --card: #ffffff;
+    --accent: #1a237e;
+    --accent-soft: #eef1ff;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 1px 2px rgba(20, 22, 31, .04), 0 8px 24px rgba(20, 22, 31, .06);
+    --font: "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- HEADER ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(251, 251, 253, .88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 64px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -.2px;
+  }
+
+  .brand svg { width: 26px; height: 26px; stroke: var(--accent); }
+
+  .site-nav {
+    display: flex;
+    gap: 20px;
+    margin-inline-start: auto;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .site-nav a:hover { color: var(--accent); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    transition: transform .15s ease, background .2s ease, border-color .2s ease;
+  }
+
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #151c68; }
+
+  .btn-ghost {
+    background: #fff;
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .btn-ghost:hover { border-color: #c9cede; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 48px;
+    align-items: center;
+    padding: 64px 0 40px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 5px 12px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.25;
+    letter-spacing: -.6px;
+    margin: 0 0 14px;
+  }
+
+  .lede {
+    font-size: 16px;
+    color: var(--ink-soft);
+    margin: 0 0 26px;
+    max-width: 46ch;
+  }
+
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero-points {
+    list-style: none;
+    padding: 0;
+    margin: 26px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .hero-points li { display: flex; align-items: center; gap: 7px; }
+
+  .hero-points svg { width: 16px; height: 16px; stroke: #2e9e57; flex-shrink: 0; }
+
+  .hero-visual { display: flex; justify-content: center; }
+
+  .phone {
+    width: 300px;
+    border-radius: 34px;
+    border: 8px solid #14161f;
+    background: #14161f;
+    box-shadow: 0 24px 60px rgba(20, 22, 31, .22);
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  .phone img { width: 100%; height: auto; display: block; border-radius: 26px; }
+
+  /* ---------- FEATURES ---------- */
+  .section-title {
+    font-size: 24px;
+    letter-spacing: -.3px;
+    margin: 0 0 6px;
+  }
+
+  .section-sub {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 0 0 26px;
+  }
+
+  .features { padding: 36px 0 8px; }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .feature .fi {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .feature .fi svg { width: 20px; height: 20px; stroke: var(--accent); }
+
+  .feature h3 { font-size: 15px; margin: 0 0 4px; }
+  .feature p { font-size: 13px; color: var(--ink-soft); margin: 0; }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    margin: 48px 0 64px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .cta h2 { font-size: 22px; margin: 0 0 8px; }
+  .cta p { color: var(--ink-soft); font-size: 14px; margin: 0 0 20px; }
+
+  /* ---------- FOOTER ---------- */
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 0 40px;
+    font-size: 13px;
+    color: var(--ink-mute);
+  }
+
+  .site-footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 26px;
+    align-items: center;
+  }
+
+  .site-footer a:hover { color: var(--accent); }
+
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 36px 0 20px;
+      text-align: center;
+    }
+
+    .lede { margin-inline: auto; }
+    .hero-actions, .hero-points { justify-content: center; }
+    .phone { width: 240px; border-width: 7px; }
+
+    .feature-grid { grid-template-columns: 1fr; }
+
+    .site-nav { display: none; }
+    .site-header .wrap { height: 58px; }
+    .site-header .btn { padding: 9px 14px; font-size: 13px; }
+    .cta { margin: 32px 0 44px; padding: 28px 20px; }
+  }
+
+  @media (max-width: 420px) {
+    .wrap { padding: 0 16px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="يومي">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.4"/>
+        <path d="M12 7.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/>
+        <path d="M12 3.6v3.6M4.6 9.4l3.9 1.6M19.4 9.4l-3.9 1.6M7.6 20.2l2.3-4.5M16.4 20.2l-2.3-4.5"/>
+      </svg>
+      <span>يومي</span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="#features">المميزات</a>
+      <a href="html/how_to_use.html">طريقة الاستخدام</a>
+      <a href="html/quran.html">القرآن</a>
+      <a href="html/workouts.html">التمارين</a>
+      <a href="html/download.html">التثبيت</a>
+    </nav>
+
+    <a class="btn btn-primary" href="html/app.html">افتح التطبيق</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">مجاني · بدون حساب · يعمل بدون إنترنت</span>
+      <h1>يومك كطالب ورياضي في جدول واحد.</h1>
+      <p class="lede">
+        جدول أسبوعي يتظبط لوحده، متابعة حفظ القرآن، تمارين، وإحصائيات —
+        كله على جهازك، من غير ما تسجّل حساب.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="html/download.html">ثبّت التطبيق</a>
+        <a class="btn btn-ghost" href="html/app.html">افتحه في المتصفح</a>
+      </div>
+
+      <ul class="hero-points">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          جدول لكل يوم في الأسبوع
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          يبني يومك لو فاتك يوم
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          بياناتك على جهازك بس
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone">
+        <img src="assets/screenshot-app.png" alt="شاشة جدول اليوم في تطبيق يومي" width="390" height="844">
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2 class="section-title">إيه اللي جواه؟</h2>
+    <p class="section-sub">كل حاجة محتاجها في يومك الدراسي والرياضي، بدون تعقيد.</p>
+
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="fi">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="2.4"/><path d="M3.6 10h16.8M8.4 3.4v3.6M15.6 3.4v3.6"/></svg>
+        </div>
+        <h3>جدول أسبوعي ذكي</h3>
+        <p>يبني جدول المدرسة والواجب والتمرين لوحده، وتقدر تعدّل أي حاجة.</p>
+      </div>
+
+      <div class="feature">
+        <div class="fi">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.4A2 2 0 0 1 6 3.4h5v17H6a2 2 0 0 1-2-2z"/><path d="M20 5.4a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 0 2-2z"/></svg>
+        </div>
+        <h3>متابعة حفظ القرآن</h3>
+        <p>تسجّل اللي راجعته، والتطبيق يقولك إيه المستحق للمراجعة.</p>
+      </div>
+
+      <div class="feature">
+        <div class="fi">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 3.6v3.6M4.6 9.4l3.9 1.6M19.4 9.4l-3.9 1.6M7.6 20.2l2.3-4.5M16.4 20.2l-2.3-4.5"/></svg>
+        </div>
+        <h3>تمارين وتدريب</h3>
+        <p>جلسات تمرين للمدافع، مع وقت تركيز لكل مهمة.</p>
+      </div>
+
+      <div class="feature">
+        <div class="fi">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.4" y="11" width="3.4" height="6.6" rx="1"/><rect x="10.3" y="6.6" width="3.4" height="11" rx="1"/><rect x="15.2" y="9" width="3.4" height="8.6" rx="1"/></svg>
+        </div>
+        <h3>إحصائيات ونقاط</h3>
+        <p>نقاط، شارات، وساعات مذاكرة لكل يوم وأسبوع.</p>
+      </div>
+
+      <div class="feature">
+        <div class="fi">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6.4v5.2c0 4.2 2.9 7.4 7 8.9 4.1-1.5 7-4.7 7-8.9V6.4z"/><path d="M9 12.2l2 2 4-4.2"/></svg>
+        </div>
+        <h3>خصوصية وبدون نت</h3>
+        <p>كل البيانات على جهازك، والتطبيق شغال بدون إنترنت بعد أول فتح.</p>
+      </div>
+
+      <div class="feature">
+        <div class="fi">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.4h9l4 4v13.2H6z"/><path d="M14.6 3.6v4.2h4.2"/><path d="M8.8 12h7M8.8 16h4.6"/></svg>
+        </div>
+        <h3>نسخة احتياطية</h3>
+        <p>صدّر بياناتك في ملف واسترجعها على أي جهاز.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>ابدأ في ١٠ ثواني</h2>
+    <p>افتح التطبيق، اضغط «ابدأ بسرعة»، وهتلاقي أسبوعك جاهز.</p>
+    <a class="btn btn-primary" href="html/app.html">افتح التطبيق</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 يومي — MIT License</span>
+    <div class="footer-links">
+      <a href="html/about.html">عن التطبيق</a>
+      <a href="html/how_to_use.html">طريقة الاستخدام</a>
+      <a href="html/download.html">التثبيت</a>
+      <a href="html/github.html">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function() {});
+  });
+}
+</script>
+</body>
+</html>

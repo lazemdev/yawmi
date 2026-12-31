@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="theme-color" content="#1a237e">
+<meta name="description" content="يومي - تطبيق تنظيم الوقت للطالب الرياضي">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="يومي">
+
+<link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="manifest" href="../assets/site.webmanifest">
+
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/app.css">
+
+<title>⚽ يومي - التطبيق</title>
+</head>
+<body class="app-mode">
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.8 12 3.5l9 7.3"/><path d="M5.6 9.9V20.5h12.8V9.9"/><path d="M9.8 20.5v-5.2h4.4v5.2"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M17.9 6.7a7.5 7.5 0 0 1 0 10.6"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><path d="M16 9.6l4.2 4.8"/><path d="M20.2 9.6L16 14.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.4A8.2 8.2 0 0 1 9.6 4 8.4 8.4 0 1 0 20 14.4z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="15" cy="7" r="1.9"/><circle cx="9" cy="12" r="1.9"/><circle cx="15" cy="17" r="1.9"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20.2h4.2L20 8.4 15.6 4 4 15.6z"/><path d="M14.2 5.4 18.6 9.8"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="2.4"/><path d="M3.6 10h16.8M8.4 3.4v3.6M15.6 3.4v3.6"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 3.6v3.6M4.6 9.4l3.9 1.6M19.4 9.4l-3.9 1.6M7.6 20.2l2.3-4.5M16.4 20.2l-2.3-4.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.4A2 2 0 0 1 6 3.4h5v17H6a2 2 0 0 1-2-2z"/><path d="M20 5.4a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 0 2-2z"/><path d="M6.6 7.6h2.6M6.6 11h2.6M14.8 7.6h2.6M14.8 11h2.6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="5.4" y="11" width="3.4" height="6.6" rx="1"/><rect x="10.3" y="6.6" width="3.4" height="11" rx="1"/><rect x="15.2" y="9" width="3.4" height="8.6" rx="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.2 2"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M5 9.2A4 4 0 0 1 9 5.2h8"/><path d="M14.6 2.8 17.8 5.2l-3.2 2.4"/><path d="M19 14.8a4 4 0 0 1-4 4H7"/><path d="M9.4 21.2 6.2 18.8l3.2-2.4"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3.4h9l4 4v13.2H6z"/><path d="M14.6 3.6v4.2h4.2"/><path d="M8.8 12h7M8.8 16h4.6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></symbol>
+</svg>
+
+<!-- ============================================
+     APP HEADER
+============================================ -->
+<header class="app-header">
+  <div class="header-top">
+    <div>
+      <h1>⚽ يومي <span style="font-size:11px; opacity:0.7;">v4.5</span></h1>
+      <p>منظّم الطالب الرياضي الذكي</p>
+    </div>
+    <div class="header-actions">
+      <a href="../index.html" class="icon-btn" title="الرئيسية" aria-label="الرئيسية"><svg class="ico"><use href="#i-home"/></svg></a>
+      <button class="icon-btn" onclick="toggleSound()" id="soundBtn" title="الصوت" aria-label="الصوت">
+        <svg class="ico ico-a"><use href="#i-volume"/></svg><svg class="ico ico-b"><use href="#i-mute"/></svg>
+      </button>
+      <button class="icon-btn" onclick="toggleDarkMode()" id="darkBtn" title="الوضع الليلي" aria-label="الوضع الليلي">
+        <svg class="ico ico-a"><use href="#i-moon"/></svg><svg class="ico ico-b"><use href="#i-sun"/></svg>
+      </button>
+      <button class="icon-btn" onclick="showSettings()" title="الإعدادات" aria-label="الإعدادات"><svg class="ico"><use href="#i-settings"/></svg></button>
+    </div>
+  </div>
+  <div class="info-bar">
+    <div class="info-chip" id="streakBadge">🔥 <span id="streakDays">0</span> يوم</div>
+    <div class="info-chip" id="pointsBadge">⭐ <span id="pointsValue">0</span> نقطة</div>
+    <div class="info-chip hidden" id="weekendBadge">🏖️ يوم إجازة</div>
+    <div class="info-chip hidden" id="weatherChip">🌤️ جاري التحميل...</div>
+    <div class="info-chip hidden" id="quranChip" style="cursor: pointer;">📖 مراجعة مستحقة</div>
+  </div>
+</header>
+
+<nav class="bottom-nav">
+  <div class="nav-item active" onclick="switchTab('input')" id="navInput">
+    <span class="nav-icon"><svg class="ico"><use href="#i-pencil"/></svg></span><span>الإدخال</span>
+  </div>
+  <div class="nav-item" onclick="switchTab('schedule')" id="navSchedule">
+    <span class="nav-icon"><svg class="ico"><use href="#i-calendar"/></svg></span><span>الجدول</span>
+  </div>
+  <div class="nav-item" onclick="goTo('workouts.html')" id="navWorkout">
+    <span class="nav-icon"><svg class="ico"><use href="#i-ball"/></svg></span><span>التمارين</span>
+  </div>
+  <div class="nav-item" onclick="goTo('quran.html')" id="navQuran">
+    <span class="nav-icon"><svg class="ico"><use href="#i-book"/></svg></span><span>القرآن</span>
+  </div>
+  <div class="nav-item" onclick="switchTab('stats')" id="navStats">
+    <span class="nav-icon"><svg class="ico"><use href="#i-chart"/></svg></span><span>إحصائيات</span>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- ============================================
+       SCREEN 1: INPUT
+  ============================================ -->
+  <div id="inputScreen">
+
+    <!-- Quick start -->
+    <div class="card quick-start">
+      <div class="qs-head">
+        <div class="qs-icon">🚀</div>
+        <div>
+          <div class="qs-title">ابدأ بسرعة</div>
+          <div class="qs-sub">ضغطة واحدة تجهّز جدول الأسبوع كله من الأرقام اللي تحت — وتقدر تعدّلها في أي وقت.</div>
+        </div>
+      </div>
+      <button class="btn btn-success" onclick="startQuickPlan()">🚀 جهّز جدول الأسبوع</button>
+    </div>
+
+    <!-- User Profile Summary -->
+    <div class="user-profile" id="userProfileCard" style="display: none;">
+      <div class="user-avatar">👦</div>
+      <div class="user-info">
+        <div class="user-name">أهلاً بطل!</div>
+        <div class="user-details">13 سنة</div>
+      </div>
+      <a href="information.html" style="color: white; text-decoration: none; font-size: 20px;" title="تعديل البيانات">✏️</a>
+    </div>
+
+    <!-- Weekend Mode -->
+    <div class="card">
+      <h2><div class="title-text">🏖️ وضع اليوم</div></h2>
+      <div class="toggle-row">
+        <div class="toggle-label">🏖️ يوم إجازة (بدون مدرسة)</div>
+        <div class="toggle" id="weekendToggle" onclick="toggleWeekend()"></div>
+      </div>
+      <p style="font-size: 12px; color: var(--text-light); margin-top: 5px;">
+        عند تفعيله: يُلغى وقت المدرسة، ويزيد وقت الرياضة والترفيه والحفظ.
+      </p>
+    </div>
+
+    <!-- Mood -->
+    <div class="card">
+      <h2><div class="title-text">😊 طاقتك اليوم</div></h2>
+      <p style="font-size: 12px; color: var(--text-light); margin-bottom: 12px;">
+        التطبيق سيعدّل صعوبة اليوم حسب طاقتك.
+      </p>
+      <div class="mood-selector">
+        <div class="mood-option" data-mood="high" onclick="selectMood('high')">
+          <span class="mood-emoji">💪</span>
+          <div class="mood-text">عالية</div>
+        </div>
+        <div class="mood-option selected" data-mood="medium" onclick="selectMood('medium')">
+          <span class="mood-emoji">🙂</span>
+          <div class="mood-text">متوسطة</div>
+        </div>
+        <div class="mood-option" data-mood="low" onclick="selectMood('low')">
+          <span class="mood-emoji">😴</span>
+          <div class="mood-text">منخفضة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Times -->
+    <div class="card">
+      <h2><div class="title-text">🌅 أوقاتك اليومية</div></h2>
+      <label>وقت الاستيقاظ</label>
+      <input type="time" id="wakeUp" value="06:00">
+
+      <div id="schoolFields">
+        <label>وقت الذهاب للمدرسة</label>
+        <input type="time" id="schoolStart" value="07:00">
+
+        <label>وقت العودة من المدرسة</label>
+        <input type="time" id="schoolEnd" value="14:30">
+      </div>
+    </div>
+
+    <!-- Homework -->
+    <div class="card">
+      <h2><div class="title-text">📚 الواجبات المدرسية</div></h2>
+      <div id="homeworkList"></div>
+      <button class="add-hw" onclick="addHomework()">➕ إضافة واجب جديد</button>
+    </div>
+
+    <!-- Exams -->
+    <div class="card">
+      <h2><div class="title-text">📅 امتحانات قريبة</div></h2>
+      <div id="examList"></div>
+      <button class="add-hw" onclick="addExam()">➕ إضافة امتحان</button>
+      <p style="font-size: 12px; color: var(--text-light); margin-top: 8px;">
+        حط مادة ويوم الامتحان، والتطبيق هيعدّ لك الأيام الباقية ويحط مراجعة في خطتك.
+      </p>
+    </div>
+
+    <!-- Quran -->
+    <div class="card">
+      <h2><div class="title-text">📖 الحفظ القرآني</div></h2>
+
+      <div class="quran-section">
+        <h4>📌 مراجعة قريبة</h4>
+        <input type="number" id="quranRecent" value="2" min="0" max="20">
+      </div>
+
+      <div class="quran-section" style="background: linear-gradient(135deg, #c5e1a5, #aed581);">
+        <h4>📖 مراجعة قديمة</h4>
+        <input type="number" id="quranOld" value="1" min="0" max="20">
+      </div>
+
+      <div class="quran-section" style="background: linear-gradient(135deg, #fff59d, #ffee58);">
+        <h4>🆕 حفظ جديد</h4>
+        <input type="number" id="quranNew" value="1" min="0" max="10">
+      </div>
+
+      <a href="quran.html" class="btn btn-secondary" style="margin-top: 10px; text-decoration: none; display: block; text-align: center;">
+        📖 افتح القرآن الكريم
+      </a>
+    </div>
+
+    <!-- Sports -->
+    <div class="card">
+      <h2><div class="title-text">⚽ الرياضة والتدريب</div></h2>
+
+      <label>وقت التدريب الرياضي</label>
+      <input type="time" id="trainingTime" value="17:00">
+
+      <label>مدة التدريب (دقائق)</label>
+      <input type="number" id="trainingDuration" value="90" min="30" max="180">
+
+      <label>نوع التمرين اليومي</label>
+      <select id="trainingType">
+        <option value="agility">🏃 رشاقة وتغيير اتجاه</option>
+        <option value="jump">🦘 قفز ورأسيات</option>
+        <option value="fitness">💪 لياقة بدنية</option>
+        <option value="defense">🛡️ تمركز دفاعي</option>
+        <option value="rest">😌 راحة واستشفاء</option>
+      </select>
+
+      <a href="workouts.html" class="btn btn-secondary" style="margin-top: 10px; text-decoration: none; display: block; text-align: center;">
+        ⚽ افتح مكتبة التمارين
+      </a>
+    </div>
+
+    <!-- Generate Button -->
+    <button class="btn btn-large" onclick="generateSchedule()">
+      🎯 ولّد جدولي الآن
+    </button>
+
+  </div>
+
+  <!-- ============================================
+       SCREEN 2: SCHEDULE
+  ============================================ -->
+  <div id="scheduleScreen" class="hidden">
+
+    <!-- العمود الجانبي (على الديسكتوب) -->
+    <div class="dash-side">
+      <div id="weatherCard"></div>
+      <div id="currentTaskBanner"></div>
+      <div id="tacticalTip"></div>
+      <div id="weekendScheduleBadge"></div>
+    </div>
+
+    <!-- العمود الرئيسي -->
+    <div class="dash-main">
+
+      <div id="focusBar" class="hidden"></div>
+      <div id="notifPrompt" class="hidden"></div>
+
+      <div class="week-strip" id="weekStrip"></div>
+      <div id="dayViewBanner"></div>
+
+      <div class="progress-container">
+        <div class="progress-header">
+          <span class="progress-label">📊 تقدم اليوم</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div style="font-size: 11px; color: var(--text-light); margin-top: 8px; text-align: center;">
+          <span id="completedCount">0</span> من <span id="totalCount">0</span> مهمة مكتملة
+        </div>
+      </div>
+
+      <div class="card hidden" id="examCard"></div>
+      <div class="card hidden" id="quranDueCard"></div>
+      <div class="card hidden" id="homeworkCard"></div>
+
+      <div class="timeline" id="timeline"></div>
+
+      <div class="schedule-actions">
+        <button class="btn" onclick="dpOpenQuick('task')">➕ مهمة على السريع</button>
+        <button class="ai-btn" onclick="emergencyAdjust()">
+          🤖 تعديل طارئ (تأخرت / ظرف مفاجئ)
+        </button>
+        <button class="btn btn-secondary" onclick="backToInput()">
+          🔄 تعديل البيانات
+        </button>
+        <button class="btn" onclick="resetDay()">
+          🌅 بداية يوم جديد
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ============================================
+       SCREEN 3: STATS
+  ============================================ -->
+  <div id="statsScreen" class="hidden">
+
+    <!-- Quick Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="statStreak">0</div>
+        <div class="stat-label">🔥 أيام متتالية</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statPoints">0</div>
+        <div class="stat-label">⭐ نقاط</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statTasks">0</div>
+        <div class="stat-label">✅ مهام مكتملة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statQuran">0</div>
+        <div class="stat-label">📖 صفحات قرآن</div>
+      </div>
+    </div>
+
+    <!-- Study hours -->
+    <div class="card" id="studyCard"></div>
+
+    <!-- Charts -->
+    <div class="card" id="chartsCard"></div>
+
+    <!-- Quran tracker -->
+    <div class="card" id="quranCard"></div>
+
+    <!-- Badges -->
+    <div class="card">
+      <h2><div class="title-text">🏆 الإنجازات</div></h2>
+      <div id="badgesContainer"></div>
+    </div>
+
+    <!-- Rewards -->
+    <div class="card">
+      <h2><div class="title-text">🎁 مكافآت عائلية</div></h2>
+      <div id="rewardsList"></div>
+      <button class="add-hw" onclick="addReward()" style="margin-top: 10px;">
+        ➕ إضافة مكافأة
+      </button>
+    </div>
+
+    <!-- Notes -->
+    <div class="card" id="notesCard"></div>
+
+    <!-- Weekly goals -->
+    <div class="card" id="goalsCard"></div>
+
+    <!-- Backup -->
+    <div class="card">
+      <h2><div class="title-text">💾 النسخة الاحتياطية</div></h2>
+      <p style="font-size: 13px; color: var(--text-light); line-height: 1.7; margin-bottom: 12px;">
+        صدّر نسخة من بياناتك (الجدول، النقاط، الإنجازات) في ملف، واسترجعها على أي جهاز.
+      </p>
+      <button class="btn btn-success" onclick="backupExport()" style="margin-bottom: 10px;">
+        ⬇️ تصدير نسخة
+      </button>
+      <button class="btn" onclick="backupImport()">
+        ⬆️ استيراد نسخة
+      </button>
+      <p id="backupInfo" style="font-size: 11px; color: var(--text-muted); margin-top: 10px; text-align: center;"></p>
+    </div>
+
+    <!-- Actions -->
+    <button class="btn" onclick="shareProgress()" style="margin-bottom: 10px;">
+      📤 مشاركة إنجازي
+    </button>
+    <button class="btn btn-danger" onclick="resetAllData()">
+      🗑️ حذف كل البيانات
+    </button>
+
+  </div>
+
+  <!-- ============================================
+       SCREEN 4: DOWNLOAD
+  ============================================ -->
+  <div id="downloadScreen" class="hidden">
+
+    <div class="card" style="text-align: center;">
+      <div style="font-size: 60px; margin-bottom: 10px;">📲</div>
+      <h2 style="justify-content: center;"><div class="title-text">ثبّت التطبيق</div></h2>
+      <p style="font-size: 14px; color: var(--text-light); margin-bottom: 8px; line-height: 1.7;">
+        يومي بيشتغل من المتصفح، وتقدر تثبّته على شاشتك الرئيسية في ثواني —
+        من غير APK ومن غير ملف تثبيت.
+      </p>
+      <p style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">
+        بعد أول فتح بيشتغل بدون إنترنت، وكل بياناتك على جهازك بس 🔒
+      </p>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+        <div style="font-size: 34px;">🤖</div>
+        <div style="flex: 1;">
+          <div style="font-size: 16px; font-weight: bold; color: var(--primary);">أندرويد</div>
+          <div style="font-size: 12px; color: var(--text-light);">Chrome أو أي متصفح</div>
+        </div>
+      </div>
+      <ol style="font-size: 13px; color: var(--text-light); line-height: 1.9; padding-right: 22px; margin: 0;">
+        <li>افتح التطبيق من متصفح <strong>Chrome</strong></li>
+        <li>اضغط قائمة <strong>⋮</strong> فوق</li>
+        <li>اختار <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong></li>
+        <li>هتلاقي أيقونة ⚽ يومي على شاشتك 🎉</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+        <div style="font-size: 34px;">🍎</div>
+        <div style="flex: 1;">
+          <div style="font-size: 16px; font-weight: bold; color: var(--primary);">آيفون / آيباد</div>
+          <div style="font-size: 12px; color: var(--text-light);">Safari بس</div>
+        </div>
+      </div>
+      <ol style="font-size: 13px; color: var(--text-light); line-height: 1.9; padding-right: 22px; margin: 0;">
+        <li>افتح التطبيق من <strong>Safari</strong></li>
+        <li>اضغط زر المشاركة <strong>📤</strong></li>
+        <li>اختار <strong>«إضافة إلى الشاشة الرئيسية»</strong></li>
+        <li>سمّيه <strong>يومي</strong> واضغط <strong>Add</strong></li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+        <div style="font-size: 34px;">💻</div>
+        <div style="flex: 1;">
+          <div style="font-size: 16px; font-weight: bold; color: var(--primary);">ويندوز</div>
+          <div style="font-size: 12px; color: var(--text-light);">Chrome أو Edge</div>
+        </div>
+      </div>
+      <ol style="font-size: 13px; color: var(--text-light); line-height: 1.9; padding-right: 22px; margin: 0;">
+        <li>افتح التطبيق في <strong>Chrome</strong> أو <strong>Edge</strong></li>
+        <li>من أيقونة التثبيت <strong>⊕</strong> في شريط العنوان</li>
+        <li>اختار <strong>«تثبيت»</strong> — هيفتح في نافذة لوحده وهيتعمل اختصار</li>
+      </ol>
+    </div>
+
+  </div>
+
+<!-- ============================================
+     NAV (يتحرك تحت على الموبايل، فوق على الديسكتوب)
+============================================ -->
+
+
+<!-- ============================================
+     POMODORO OVERLAY
+============================================ -->
+<div class="pomodoro-overlay" id="pomodoroOverlay">
+  <div class="pomodoro-box">
+    <div class="pomodoro-mode" id="pomodoroMode">🍅 وقت التركيز</div>
+    <div class="pomodoro-ring">
+      <svg width="220" height="220">
+        <circle class="bg-circle" cx="110" cy="110" r="100"></circle>
+        <circle class="progress-circle" cx="110" cy="110" r="100" id="pomodoroCircle"></circle>
+      </svg>
+      <div class="pomodoro-time-inner" id="pomodoroTime">25:00</div>
+    </div>
+    <div class="pomodoro-controls">
+      <button class="btn btn-small" onclick="togglePomodoro()" id="pomodoroToggleBtn">⏸️ إيقاف</button>
+      <button class="btn btn-small btn-danger" onclick="closePomodoro()">✖️ إغلاق</button>
+    </div>
+    <div class="sound-selector">
+      <button class="sound-btn active" onclick="selectSound('none', this)">🔇 صامت</button>
+      <button class="sound-btn" onclick="selectSound('rain', this)">🌧️ مطر</button>
+      <button class="sound-btn" onclick="selectSound('forest', this)">🌲 غابة</button>
+      <button class="sound-btn" onclick="selectSound('waves', this)">🌊 أمواج</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     MODAL
+============================================ -->
+<div class="dp-overlay" id="quickOverlay">
+  <div class="dp-sheet">
+    <h3 id="quickTitle">مهمة جديدة</h3>
+    <input type="text" id="quickName" placeholder="اسم المهمة">
+    <div id="quickTimeWrap"><input type="time" id="quickTime"></div>
+    <div id="quickDateWrap" class="hidden"><input type="date" id="quickDate"></div>
+    <div id="quickCatWrap">
+      <select id="quickCat">
+        <option value="study">📚 دراسة</option>
+        <option value="quran">📖 قرآن</option>
+        <option value="sport">⚽ رياضة</option>
+        <option value="school">🏫 مدرسة</option>
+        <option value="meal">🍽️ أكل / راحة</option>
+      </select>
+    </div>
+    <div class="dp-sheet-actions">
+      <button class="btn" onclick="dpSaveQuick()">حفظ</button>
+      <button class="btn btn-secondary" onclick="dpCloseQuick()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-icon" id="modalIcon">🎉</div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div id="modalContent"></div>
+    <button class="btn" onclick="closeModal()">حسناً</button>
+  </div>
+</div>
+
+<!-- ============================================
+     NOTIFICATION BANNER
+============================================ -->
+<div class="notif-banner" id="notifBanner">
+  <div class="notif-title" id="notifTitle"></div>
+  <div class="notif-body" id="notifBody"></div>
+</div>
+
+<!-- ============================================
+     TOAST
+============================================ -->
+<div class="toast" id="toast"></div>
+
+<!-- ============================================
+     SCRIPTS
+============================================ -->
+<script src="../js/local.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/extras.js"></script>
+<script src="../js/extras2.js"></script>
+<script src="../js/dayplus.js"></script>
+<script>
+/* ============================================
+   APP PAGE INIT - EXTRA
+============================================ */
+
+// دالة التحويل بين الصفحات
+function goTo(url) {
+  console.log('🔗 فتح:', url);
+  window.location.href = url;
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('⚽ يومي v4.5 - App Page Loaded');
+  console.log('📍 Current page:', window.location.pathname);
+});
+
+// Service Worker (offline + install)
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('../sw.js').catch(function() {});
+  });
+}
+
+console.log('✅ App Page Ready');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1644 @@
+/* ============================================
+   ⚽ يومي v4.0 - App Page Styles
+   ============================================
+   يُستخدم فقط في html/app.html
+   ============================================ */
+
+/* ============================================
+   1. APP BODY OVERRIDE
+============================================ */
+body.app-mode {
+  padding-bottom: 90px;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+body.app-mode .container {
+  padding: 15px;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   2. APP HEADER
+============================================ */
+.app-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  padding: 16px 18px;
+  border-radius: 0 0 25px 25px;
+  box-shadow: 0 4px 20px rgba(26, 35, 126, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-header .header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-header h1 {
+  font-size: 20px;
+  margin-bottom: 3px;
+  color: white;
+  font-weight: 800;
+}
+
+.app-header p {
+  font-size: 11px;
+  opacity: 0.9;
+  margin: 0;
+  color: white;
+}
+
+.app-header .header-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.app-header .icon-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.app-header .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.app-header .icon-btn:active {
+  transform: scale(0.9);
+}
+
+.app-header .info-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.app-header .info-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 11px;
+  color: white;
+  animation: fadeIn 0.5s ease;
+}
+
+/* ============================================
+   3. SCREENS MANAGEMENT
+============================================ */
+#inputScreen,
+#scheduleScreen,
+#workoutScreen,
+#quranScreen,
+#statsScreen,
+#downloadScreen {
+  animation: slideUp 0.4s ease-out;
+}
+
+#inputScreen.hidden,
+#scheduleScreen.hidden,
+#workoutScreen.hidden,
+#quranScreen.hidden,
+#statsScreen.hidden,
+#downloadScreen.hidden {
+  display: none !important;
+}
+
+/* ============================================
+   4. QURAN SCREEN SPECIFIC
+============================================ */
+#quranScreen .quran-stats-card {
+  background: linear-gradient(135deg, #fff9c4, #ffeb3b);
+  color: #333;
+  text-align: center;
+}
+
+#quranScreen .quran-stats-card h2 {
+  color: #333;
+  justify-content: center;
+}
+
+#quranScreen #quranSearch {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: 25px;
+  font-size: 14px;
+  background: var(--card);
+  color: var(--text);
+  transition: all 0.3s ease;
+  font-family: inherit;
+  margin: 0;
+}
+
+#quranScreen #quranSearch:focus {
+  border-color: var(--primary-light);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.1);
+}
+
+#quranScreen .workout-list {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+#quranScreen .workout-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+#quranScreen .workout-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* ============================================
+   5. BOTTOM NAVIGATION (5 TABS)
+============================================ */
+body.app-mode .bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 0;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+  z-index: 200;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+body.app-mode .bottom-nav .nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  font-size: 10px;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  gap: 2px;
+  text-decoration: none;
+  flex: 1;
+  min-width: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+
+body.app-mode .bottom-nav .nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 24px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 3px 3px 0 0;
+  transition: transform 0.25s ease;
+}
+
+body.app-mode .bottom-nav .nav-item.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+body.app-mode .bottom-nav .nav-item:hover {
+  background: var(--bg);
+}
+
+body.app-mode .bottom-nav .nav-item.active {
+  color: var(--primary);
+}
+
+body.dark.app-mode .bottom-nav .nav-item.active {
+  color: var(--primary-lighter);
+}
+
+body.app-mode .bottom-nav .nav-icon {
+  font-size: 20px;
+  line-height: 1;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+body.app-mode .bottom-nav .nav-item.active .nav-icon {
+  transform: scale(1.15);
+}
+
+body.app-mode .bottom-nav .nav-item span:last-child {
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+/* ============================================
+   6. GENDER OPTIONS
+============================================ */
+.gender-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gender-options .mood-option {
+  padding: 14px 12px;
+}
+
+/* ============================================
+   7. LOADING STATE
+============================================ */
+#quranList .empty .empty-icon {
+  animation: spin 1s linear infinite;
+}
+
+#quranList .empty .empty-icon:not(:contains("⏳")) {
+  animation: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   8. IMPROVED CARDS
+============================================ */
+body.app-mode .card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 15px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  animation: slideUp 0.4s ease-out;
+}
+
+body.app-mode .card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+body.app-mode .card h2 {
+  font-size: 16px;
+  color: var(--primary);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+body.dark.app-mode .card h2 {
+  color: var(--primary-lighter);
+}
+
+/* ============================================
+   9. IMPROVED INPUTS
+============================================ */
+body.app-mode input[type="text"],
+body.app-mode input[type="number"],
+body.app-mode input[type="time"],
+body.app-mode select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 15px;
+  margin-bottom: 12px;
+  background: var(--card);
+  color: var(--text);
+  transition: all 0.3s ease;
+  font-family: inherit;
+  outline: none;
+}
+
+body.app-mode input:focus,
+body.app-mode select:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.1);
+}
+
+body.app-mode input::placeholder {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ============================================
+   10. VIEWER MODAL (3D SIMULATION)
+============================================ */
+.viewer-canvas {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.viewer-canvas > div:first-child {
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
+}
+
+/* ============================================
+   11. USER PROFILE CARD
+============================================ */
+.user-profile {
+  background: linear-gradient(135deg, #ffa000, #f57c00);
+  color: white;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 15px rgba(255, 160, 0, 0.3);
+  animation: slideUp 0.4s ease-out;
+}
+
+.user-profile .user-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.user-profile .user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-profile .user-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-profile .user-details {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* ============================================
+   12. IMPROVED PROGRESS
+============================================ */
+body.app-mode .progress-container {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 15px;
+  box-shadow: var(--shadow-sm);
+  animation: slideUp 0.4s ease-out;
+}
+
+body.app-mode .progress-fill {
+  background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--primary-lighter));
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ============================================
+   13. IMPROVED TIMELINE
+============================================ */
+body.app-mode .timeline {
+  position: relative;
+  padding-right: 30px;
+  padding-bottom: 10px;
+}
+
+body.app-mode .task {
+  position: relative;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+  border-right: 5px solid var(--primary-light);
+  transition: all 0.3s ease;
+  animation: slideUp 0.4s ease-out backwards;
+}
+
+body.app-mode .task:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateX(-3px);
+}
+
+/* ============================================
+   14. SCROLL BEHAVIOR
+============================================ */
+body.app-mode {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================
+   15. MOBILE OPTIMIZATIONS
+============================================ */
+@media (max-width: 480px) {
+  body.app-mode .container {
+    padding: 12px;
+  }
+
+  .app-header {
+    padding: 14px 15px;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .app-header h1 {
+    font-size: 18px;
+  }
+
+  .app-header .icon-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  body.app-mode .card {
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  body.app-mode .card h2 {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  body.app-mode .bottom-nav .nav-item {
+    padding: 5px 4px;
+    font-size: 9px;
+  }
+
+  body.app-mode .bottom-nav .nav-icon {
+    font-size: 18px;
+  }
+
+  body.app-mode input,
+  body.app-mode select {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  body.app-mode .user-profile {
+    padding: 14px;
+  }
+
+  body.app-mode .user-avatar {
+    width: 50px;
+    height: 50px;
+    font-size: 26px;
+  }
+
+  body.app-mode .user-name {
+    font-size: 16px;
+  }
+
+  .gender-options {
+    gap: 8px;
+  }
+
+  .gender-options .mood-option {
+    padding: 12px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  body.app-mode .bottom-nav .nav-item span:last-child {
+    display: none;
+  }
+
+  body.app-mode .bottom-nav .nav-icon {
+    font-size: 22px;
+  }
+
+  body.app-mode .bottom-nav .nav-item {
+    padding: 8px 4px;
+  }
+}
+
+/* ============================================
+   16. SAFE AREA (iPhone X+)
+============================================ */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  body.app-mode {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+
+  body.app-mode .bottom-nav {
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .app-header {
+    padding-top: calc(16px + env(safe-area-inset-top));
+  }
+}
+
+/* ============================================
+   17. DARK MODE ADJUSTMENTS
+============================================ */
+body.dark.app-mode .user-profile {
+  background: linear-gradient(135deg, #b26500, #8a4a00);
+  box-shadow: 0 4px 15px rgba(178, 101, 0, 0.3);
+}
+
+body.dark.app-mode #quranScreen .quran-stats-card {
+  background: linear-gradient(135deg, #4a4a00, #3d3d00);
+  color: #ffeb3b;
+}
+
+body.dark.app-mode #quranScreen .quran-stats-card h2 {
+  color: #ffeb3b;
+}
+
+body.dark.app-mode #quranScreen .quran-stats-card p {
+  color: #ffeb3b;
+  opacity: 0.8;
+}
+
+body.dark.app-mode .viewer-canvas {
+  background: linear-gradient(135deg, #0d1654, #050a2e);
+}
+
+/* ============================================
+   18. PRINT
+============================================ */
+@media print {
+  .app-header,
+  .bottom-nav,
+  .ai-btn,
+  .btn,
+  .user-profile,
+  .viewer-modal,
+  .pomodoro-overlay,
+  .modal-overlay,
+  .notif-banner,
+  .toast {
+    display: none !important;
+  }
+
+  body.app-mode {
+    padding: 0;
+    background: white;
+  }
+
+  .card,
+  .task {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    page-break-inside: avoid;
+  }
+}
+
+/* ============================================
+   19. ACCESSIBILITY
+============================================ */
+body.app-mode .bottom-nav .nav-item:focus-visible,
+body.app-mode .icon-btn:focus-visible,
+body.app-mode .btn:focus-visible,
+body.app-mode .task-check:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.app-mode *,
+  body.app-mode *::before,
+  body.app-mode *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   20. EXTRA UTILITIES
+============================================ */
+body.app-mode .flex-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+body.app-mode .flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.app-mode .gap-sm { gap: 6px; }
+body.app-mode .gap-md { gap: 12px; }
+body.app-mode .gap-lg { gap: 20px; }
+
+body.app-mode .text-sm { font-size: 12px; }
+body.app-mode .text-md { font-size: 14px; }
+body.app-mode .text-lg { font-size: 18px; }
+
+body.app-mode .text-muted { color: var(--text-muted); }
+body.app-mode .text-light { color: var(--text-light); }
+
+body.app-mode .bg-highlight {
+  background: linear-gradient(135deg, #fff9c4, #ffeb3b);
+  border-radius: 12px;
+  padding: 15px;
+}
+
+/* ============================================
+   21. NAV ITEM ACTIVE INDICATOR
+============================================ */
+body.app-mode .bottom-nav .nav-item .nav-icon {
+  position: relative;
+  z-index: 1;
+}
+
+body.app-mode .bottom-nav .nav-item.active .nav-icon::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  background: radial-gradient(circle, rgba(26, 35, 126, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+/* ============================================
+   22. QURAN SURAH CARD SPECIAL
+============================================ */
+#quranScreen .workout-icon {
+  background: linear-gradient(135deg, #fff9c4, #ffeb3b) !important;
+  color: #333 !important;
+  font-weight: 800;
+  font-size: 18px !important;
+}
+
+/* ============================================
+   23. EMPTY STATE
+============================================ */
+body.app-mode .empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-light);
+}
+
+body.app-mode .empty-icon {
+  font-size: 60px;
+  margin-bottom: 10px;
+  opacity: 0.5;
+  display: inline-block;
+}
+
+/* ============================================
+   24. HEADER ANIMATION
+============================================ */
+.app-header {
+  animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ============================================
+   25. BADGE SCREEN CUSTOMIZATION
+============================================ */
+#badgesContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#badgesContainer .badge-category {
+  margin-bottom: 0;
+}
+
+/* ============================================
+   26. REWARDS LIST
+============================================ */
+#rewardsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ============================================
+   27. WEEKLY CHART
+============================================ */
+#weeklyChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 120px;
+  padding: 10px 0;
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 15px 10px;
+}
+
+body.dark.app-mode #weeklyChart {
+  background: var(--border-light);
+}
+
+/* ============================================
+   28. STATS GRID ENHANCEMENT
+============================================ */
+body.app-mode .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+body.app-mode .stat-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px 12px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  transition: all 0.25s ease;
+  cursor: default;
+}
+
+body.app-mode .stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+body.app-mode .stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+body.dark.app-mode .stat-value {
+  color: var(--primary-lighter);
+}
+
+body.app-mode .stat-label {
+  font-size: 11px;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+/* ============================================
+   29. RESPONSIVE HEADER
+============================================ */
+@media (max-width: 400px) {
+  .app-header .header-actions {
+    gap: 4px;
+  }
+
+  .app-header .icon-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .app-header h1 {
+    font-size: 16px;
+  }
+
+  .app-header p {
+    font-size: 10px;
+  }
+}
+
+/* ============================================
+   30. FINAL TOUCHES
+============================================ */
+body.app-mode .btn {
+  font-family: inherit;
+  letter-spacing: -0.2px;
+}
+
+body.app-mode .add-hw {
+  transition: all 0.25s ease;
+}
+
+body.app-mode .add-hw:hover {
+  background: rgba(57, 73, 171, 0.06);
+  transform: translateY(-1px);
+}
+
+body.app-mode .pomodoro-btn {
+  transition: all 0.2s ease;
+}
+
+body.app-mode .pomodoro-btn:hover {
+  background: rgba(229, 57, 53, 0.15);
+  transform: scale(1.05);
+}
+
+/* ============================================
+   31. SUBTLE BACKGROUND PATTERN
+============================================ */
+body.app-mode::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(57, 73, 171, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255, 160, 0, 0.02) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.app-mode .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   WEEK STRIP + DAY VIEW (v4.1)
+============================================ */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 7px 2px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.week-day:active { transform: scale(0.95); }
+
+.week-day .wd-name { font-size: 9px; color: var(--text-light); }
+.week-day .wd-num { font-size: 14px; font-weight: 800; line-height: 1.2; }
+.week-day .wd-pct { font-size: 9px; font-weight: 700; color: var(--text-muted); }
+
+.week-day.today { border-color: var(--primary); box-shadow: 0 2px 10px rgba(26, 35, 126, 0.18); }
+
+.week-day.selected {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px rgba(26, 35, 126, 0.3);
+}
+
+.week-day.selected .wd-name,
+.week-day.selected .wd-num,
+.week-day.selected .wd-pct { color: #fff; }
+
+.week-day.no-plan { opacity: 0.6; }
+.week-day.future { opacity: 0.85; }
+
+.day-view-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fff8e1;
+  border: 1.5px solid var(--warning-light);
+  color: #8a5300;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.day-view-banner button {
+  background: var(--warning);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+body.dark .day-view-banner { background: #3a2f10; color: #ffd54f; border-color: #8a6d1f; }
+
+
+/* ============================================
+   QUICK START CARD (v4.2)
+============================================ */
+.quick-start {
+  border: 2px dashed var(--primary-lighter);
+  background: linear-gradient(135deg, #eef1ff, #ffffff);
+}
+
+.quick-start .qs-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.quick-start .qs-icon { font-size: 34px; line-height: 1; }
+
+.quick-start .qs-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 3px;
+}
+
+.quick-start .qs-sub {
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+body.dark .quick-start { background: linear-gradient(135deg, #1e2440, #16181f); }
+
+/* ============================================
+   DESIGN TOKENS + CHROME ICONS + DESKTOP (v4.2)
+============================================ */
+:root {
+  --radius-card: 18px;
+  --radius-pill: 999px;
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 14px;
+  --space-4: 20px;
+  --space-5: 28px;
+  --accent: #1a237e;
+}
+
+/* أيقونات SVG مرسومة بدل الإيموجي */
+.ico {
+  width: 20px;
+  height: 20px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-btn .ico { width: 19px; height: 19px; }
+.icon-btn .ico-b { display: none; }
+.icon-btn.alt .ico-a { display: none; }
+.icon-btn.alt .ico-b { display: block; }
+
+body.app-mode .bottom-nav .nav-icon .ico { width: 21px; height: 21px; }
+
+body.app-mode .card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+body.app-mode .card:hover { box-shadow: none; }
+
+.schedule-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.schedule-actions .btn,
+.schedule-actions .ai-btn { margin-top: 0; }
+
+/* ---------- شاشة كبيرة: ليجانوت خاص بالديسكتوب ---------- */
+@media (min-width: 900px) {
+  body.app-mode { padding-bottom: 20px; }
+
+  body.app-mode .container {
+    max-width: 1120px;
+    padding: 18px 30px 56px;
+  }
+
+  .app-header {
+    padding: 18px max(30px, calc((100vw - 1180px) / 2)) 18px;
+    border-radius: 0 0 22px 22px;
+  }
+
+  .app-header h1 { font-size: 22px; }
+
+  #scheduleScreen {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 26px;
+  }
+
+  .dash-main { flex: 1 1 auto; min-width: 0; max-width: 660px; }
+
+  .dash-side {
+    flex: 0 0 360px;
+    width: 360px;
+    position: sticky;
+    top: 104px;
+  }
+
+  .dash-side > * { margin-bottom: 14px; }
+
+  #weatherCard .weather-card { margin-bottom: 0; }
+
+  .week-strip { gap: 6px; }
+  .week-day { padding: 10px 4px; }
+  .week-day .wd-name { font-size: 10px; }
+  .week-day .wd-num { font-size: 16px; }
+
+  #statsScreen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 22px;
+    align-items: start;
+  }
+
+  #statsScreen > .stats-grid { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+  #statsScreen > .card { margin-bottom: 0; }
+
+  /* الديسكتوب: الشريط بيبقى جزء من الصفحة (مش عايم فوق المحتوى) */
+  body.app-mode .app-header { position: static; }
+
+  body.app-mode .bottom-nav {
+    position: sticky;
+    top: 0;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    width: min(780px, calc(100% - 60px));
+    margin: 0 auto 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 6px 8px;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    z-index: 60;
+  }
+
+  body.app-mode .bottom-nav .nav-item {
+    border-radius: var(--radius-pill);
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  body.app-mode .bottom-nav .nav-item.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  body.app-mode .bottom-nav .nav-item.active::after { display: none; }
+  body.app-mode .bottom-nav .nav-item:hover { background: var(--bg); }
+  body.app-mode .bottom-nav .nav-item.active:hover { background: var(--primary); }
+}
+
+
+/* ============================================
+   FLAT CARDS — accent used once (v4.2)
+============================================ */
+body.app-mode .weather-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--info);
+  color: var(--text);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+body.app-mode .weather-temp { color: var(--primary); }
+body.app-mode .weather-desc { color: var(--text-light); opacity: 1; }
+body.app-mode .weather-icon { font-size: 38px; }
+
+body.app-mode .weather-advice {
+  background: var(--bg);
+  color: var(--text);
+  border-radius: var(--radius-sm, 12px);
+}
+
+body.app-mode .current-banner {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--accent);
+  color: var(--text);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+body.app-mode .current-banner-label { color: var(--text-light); opacity: 1; }
+body.app-mode .current-banner-title { color: var(--primary); }
+body.app-mode .current-banner-time { color: var(--text-light); }
+
+body.app-mode .current-banner .countdown {
+  background: #eef1ff;
+  color: var(--primary);
+}
+
+body.app-mode .tactical-tip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--success);
+  color: var(--text);
+  border-radius: var(--radius-card);
+}
+
+body.app-mode .tactical-tip strong { color: var(--success); }
+
+body.app-mode .weekend-badge {
+  background: #eef1ff;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+
+/* صفوف المهام أوضح على الديسكتوب */
+@media (min-width: 900px) {
+  body.app-mode .task { padding: 12px 14px; margin-bottom: 10px; }
+  body.app-mode .task-title { font-size: 15px; display: inline; }
+  body.app-mode .task-time { display: inline-block; margin-left: 10px; font-size: 11px; color: var(--text-muted); }
+  body.app-mode .task-desc { margin-top: 2px; }
+}
+
+
+/* ============================================
+   EXTRAS v4.2 — قرآن، تركيز، ملاحظات، أهداف، رسوم
+============================================ */
+.chart { width: 100%; max-width: 420px; height: auto; display: block; }
+.chart-bar { fill: var(--primary-light); }
+.chart-label { font-size: 9px; fill: var(--text-muted); font-family: inherit; }
+.chart-value { font-size: 9px; font-weight: 700; fill: var(--primary); font-family: inherit; }
+.chart-block { margin-bottom: 16px; }
+.chart-block:last-child { margin-bottom: 0; }
+.chart-title { font-size: 12px; font-weight: 700; color: var(--text-light); margin-bottom: 6px; }
+.chart-empty { font-size: 12px; color: var(--text-muted); margin: 8px 0 2px; line-height: 1.7; }
+.chart-empty.small { font-size: 11px; margin: 0; }
+
+.heat-0 { fill: #eceef4; }
+.heat-1 { fill: #c7d2f5; }
+.heat-2 { fill: #93a5e6; }
+.heat-3 { fill: #5566c9; }
+.heat-4 { fill: #1a237e; }
+.heat-legend { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--text-muted); margin-top: 6px; }
+.heat-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+/* ---- مؤقّت التركيز ---- */
+.focus-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--danger);
+  border-radius: var(--radius-card);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.focus-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--danger);
+  animation: pulseDot 1.4s infinite;
+}
+
+@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+
+.focus-info { flex: 1; min-width: 0; }
+.focus-title { font-size: 13px; font-weight: 700; }
+.focus-time { font-size: 12px; color: var(--text-light); font-variant-numeric: tabular-nums; }
+
+.focus-stop {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---- أدوات المهمة ---- */
+.task { padding-left: 44px; }
+
+.drag-handle {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: grab;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.drag-handle:active { cursor: grabbing; background: var(--bg); }
+.drag-handle .ico { width: 16px; height: 16px; }
+
+.task.dragging { opacity: .55; border-style: dashed; }
+
+.task-tools {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-light);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tool-btn:hover { border-color: var(--primary-lighter); color: var(--primary); }
+.tool-btn.on { background: var(--accent-soft, #eef1ff); color: var(--primary); border-color: var(--primary-lighter); }
+
+/* ---- تذكير ---- */
+.notif-prompt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent-soft, #eef1ff);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.np-text { flex: 1; font-size: 12px; color: var(--primary); line-height: 1.5; }
+.np-actions { display: flex; gap: 6px; }
+
+.np-yes, .np-no {
+  border: none;
+  border-radius: 9px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.np-yes { background: var(--primary); color: #fff; }
+.np-no { background: transparent; color: var(--text-light); }
+
+/* ---- ساعات المذاكرة ---- */
+.study-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.study-cell { background: var(--bg); border-radius: 12px; padding: 12px 8px; text-align: center; }
+.study-val { font-size: 15px; font-weight: 800; color: var(--primary); }
+.study-lbl { font-size: 10px; color: var(--text-light); margin-top: 2px; }
+.study-note { font-size: 11px; color: var(--text-muted); margin: 10px 0 0; }
+
+/* ---- متابعة الحفظ ---- */
+.quran-list { display: flex; flex-direction: column; gap: 8px; }
+.quran-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--card);
+}
+.quran-row.due { border-color: var(--warning-light); background: #fff8e1; }
+.quran-row.never { border-style: dashed; }
+.quran-row-main { flex: 1; min-width: 0; }
+.quran-kind { font-size: 13px; font-weight: 800; color: var(--text); }
+.quran-meta { font-size: 11px; color: var(--text-light); }
+.quran-due { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+.quran-due.due { color: #a86500; }
+
+.quran-add {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--primary-lighter);
+  background: var(--accent-soft, #eef1ff);
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.quran-add:hover { background: var(--primary); color: #fff; }
+
+.quran-history { margin-top: 12px; }
+.qh-title { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+.quran-history ul { list-style: none; padding: 0; margin: 0; }
+.quran-history li {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--text-light);
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--border-light);
+}
+.quran-note { font-size: 11px; color: var(--text-muted); margin: 12px 0 0; line-height: 1.6; }
+
+/* ---- ملاحظات ---- */
+.notes-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  resize: vertical;
+}
+.notes-input:focus { outline: 2px solid var(--primary-lighter); outline-offset: 1px; }
+.notes-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 11px; color: var(--text-muted); }
+.link-btn { background: none; border: none; color: var(--danger); font-family: inherit; font-size: 11px; cursor: pointer; padding: 0; }
+
+/* ---- أهداف ---- */
+.goals-list { list-style: none; padding: 0; margin: 0 0 12px; }
+.goal { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--border-light); }
+.goal-check {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: transparent; color: #fff;
+  font-size: 12px; cursor: pointer; flex-shrink: 0;
+  font-family: inherit;
+}
+.goal.done .goal-check { background: var(--success); border-color: var(--success); }
+.goal.done .goal-text { text-decoration: line-through; color: var(--text-muted); }
+.goal-text { flex: 1; font-size: 13px; }
+.goal-del { background: none; border: none; color: var(--text-muted); font-size: 16px; cursor: pointer; padding: 0 4px; }
+.goal-add { display: flex; gap: 8px; }
+.goal-add .btn { flex: 0 0 auto; width: auto; padding-inline: 16px; }
+.goal-add input {
+  flex: 1; min-width: 0;
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 9px 12px; font-family: inherit; font-size: 13px;
+  background: var(--bg); color: var(--text);
+}
+.goals-count { font-size: 11px; color: var(--text-muted); font-weight: 700; margin-inline-start: auto; }
+.goals-empty { font-size: 12px; color: var(--text-muted); margin: 0 0 12px; }
+
+/* ---- إعدادات ---- */
+.set-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 13px;
+}
+.set-row:last-child { border-bottom: none; }
+.set-col { flex-direction: column; align-items: stretch; gap: 8px; }
+.set-val { font-size: 12px; color: var(--text-light); }
+
+.switch-btn {
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--text-light); border-radius: 999px;
+  padding: 6px 14px; font-size: 12px; font-weight: 700;
+  font-family: inherit; cursor: pointer;
+}
+.switch-btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.seg { display: flex; gap: 6px; }
+.seg-btn {
+  flex: 1; border: 1px solid var(--border); background: var(--bg);
+  color: var(--text-light); border-radius: 10px; padding: 8px 0;
+  font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
+}
+.seg-btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.modal-line { font-size: 13px; color: var(--text); line-height: 1.7; margin: 0 0 8px; }
+.modal-line.muted { color: var(--text-light); font-size: 12px; }
+.modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+.modal-actions.modal-col { flex-direction: column; }
+.modal-actions .btn { flex: 1; }
+
+body.dark .quran-row.due { background: #3a2f10; border-color: #8a6d1f; }
+body.dark .study-cell { background: #1b1e29; }
+body.dark .notes-input { background: #16181f; }
+body.dark .goal-add input { background: #16181f; }
+body.dark .heat-0 { fill: #262a38; }
+
+/* ============================================
+   v4.3 — الواجبات بموعد + المراجعة المستحقة + مهمة سريعة
+============================================ */
+body.app-mode .homework-item input[type="text"], body.app-mode .exam-item input[type="text"] { flex: 1.6; min-width: 0; }
+body.app-mode .homework-item input[type="date"], body.app-mode .exam-item input[type="date"] { flex: 1.2; min-width: 0; font-size: 13px; padding: 10px 8px; }
+
+.hw-add {
+  background: var(--accent-soft, #eef1ff);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 9px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.hw-add:hover { border-color: var(--primary-lighter); }
+
+.hw-list { display: flex; flex-direction: column; gap: 8px; }
+
+.hw-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 12px;
+  background: var(--card);
+}
+.hw-row.late { border-color: #f0c4c4; background: #fff8f8; }
+.hw-row.done { opacity: .62; }
+
+.hw-check {
+  width: 26px; height: 26px; flex: 0 0 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.hw-check.on { background: var(--success); border-color: var(--success); }
+
+.hw-main { flex: 1; min-width: 0; }
+.hw-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.hw-due { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.hw-del {
+  border: none; background: transparent; color: var(--text-muted);
+  font-size: 17px; line-height: 1; cursor: pointer; padding: 0 2px;
+}
+.hw-empty { font-size: 12px; color: var(--text-muted); margin: 2px 0 0; line-height: 1.7; }
+.hw-done-title { font-size: 11px; font-weight: 700; color: var(--text-light); margin: 12px 0 6px; }
+
+.qdue-text { font-size: 13px; font-weight: 700; color: var(--primary); margin: 0 0 10px; }
+.qdue-note { font-size: 12px; font-weight: 700; color: var(--success); margin: 0; }
+
+/* شيت المهمة السريعة */
+.dp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 20, 40, .45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 400;
+  padding: 16px;
+}
+.dp-overlay.show { display: flex; }
+
+.dp-sheet {
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-xl);
+}
+.dp-sheet h3 { margin: 0 0 2px; font-size: 15px; color: var(--text); }
+.dp-sheet input, .dp-sheet select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+}
+.dp-sheet-actions { display: flex; gap: 8px; margin-top: 2px; }
+.dp-sheet-actions .btn { flex: 1; margin-top: 0; }
+
+/* v4.4: متابعة الحفظ اليومي + تأجيل الواجب */
+.qdue-progress { margin: 0 0 12px; }
+.qdue-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+.qdue-line strong { color: var(--primary); font-size: 13px; }
+.qdue-bar { height: 8px; border-radius: 6px; background: var(--border-light); overflow: hidden; }
+.qdue-bar i { display: block; height: 100%; border-radius: 6px; background: var(--primary-light); }
+.qdue-actions { margin-top: 10px; display: flex; justify-content: flex-end; }
+.qdue-add { color: var(--primary); font-weight: 700; font-size: 12px; }
+.hw-later {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-light);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 5px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hw-later:hover { border-color: var(--primary-lighter); color: var(--primary); }
+body.dark .qdue-bar { background: #262a38; }
+body.dark .hw-later { background: #1b1e29; }
+
+body.dark .hw-row { background: #16181f; }
+body.dark .hw-row.late { background: #2a1a1a; border-color: #6b3030; }
+body.dark .dp-sheet { background: #16181f; }
+body.dark .hw-add { background: #1b1e29; }
+
+/* ---------- امتحانات قريبة (v4.5) ---------- */
+.exam-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 12px;
+  background: var(--card);
+}
+.exam-row.soon { border-color: #f0c4c4; background: #fff8f8; }
+.exam-rev {
+  flex: 0 0 auto;
+  background: var(--accent-soft, #eef1ff);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 9px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.exam-rev:hover { border-color: var(--primary-lighter); }
+.exam-in { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--success); }
+body.dark .exam-row { background: #16181f; }
+body.dark .exam-row.soon { background: #2a1a1a; border-color: #6b3030; }
+body.dark .exam-rev { background: #1b1e29; }
