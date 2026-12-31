@@ -281,7 +281,7 @@ function exportData(filename = null) {
 
     const exportObj = {
       app: 'yawmi',
-      version: '4.2.0',
+      version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '4.6') + '.0',
       exportedAt: new Date().toISOString(),
       data
     };

@@ -128,7 +128,7 @@ function showSettings() {
         (notif === 'granted' ? "showToast('الإشعارات مفعّلة')" : 'explainNotifications()') + '">' + notifLabel + '</button></div>' +
     '<div class="set-row"><span>📅 أيام في السجل</span><span class="set-val">' + Object.keys(dayStore()).length + '</span></div>' +
     '<div class="set-row"><span>🏆 الإنجازات</span><span class="set-val">' + badges.totalUnlocked + ' من ' + badges.totalBadges + '</span></div>' +
-    '<div class="set-row"><span>📦 النسخة</span><span class="set-val">v4.2</span></div>');
+    '<div class="set-row"><span>📦 النسخة</span><span class="set-val">v' + (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '4.6') + '</span></div>');
 }
 
 /* ============================================

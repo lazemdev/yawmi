@@ -1,5 +1,5 @@
 /* ============================================
-   ⚽ يومي v4.5 — الواجبات بموعد + المراجعة المستحقة + الامتحانات القريبة
+   ⚽ يومي v4.6 — الواجبات بموعد + المراجعة المستحقة + الامتحانات وخطة المراجعة
    ملف صغير مستقل: مفيش مكتبات، ومفيش شغل تقيل على الموبايل
 ============================================ */
 
@@ -273,7 +273,9 @@ function renderExamCard() {
         '</div>' +
         (inPlan
           ? '<span class="exam-in">✅ في الخطة</span>'
-          : '<button class="exam-rev" onclick="dpAddExamRevision(\'' + ex.id + '\')">➕ مراجعة</button>') +
+          : (d <= 1
+            ? '<button class="exam-rev" onclick="dpAddExamRevision(\'' + ex.id + '\')">➕ مراجعة</button>'
+            : '<button class="exam-rev" onclick="dpSpreadExamRevision(\'' + ex.id + '\')">🗓️ وزّع المراجعة</button>')) +
         '<button class="hw-del" onclick="dpRemoveExam(\'' + ex.id + '\')" title="حذف">×</button>' +
       '</div>';
     }).join('') + '</div>';
@@ -318,6 +320,35 @@ function dpAddExamRevision(id) {
   saveState();
   renderSchedule();
   showToast('📅 ضفت مراجعة ' + ex.subject + ' لخطة النهارده');
+  playTick();
+}
+
+/* وزّع المراجعة على الأيام اللي فاضلة قبل الامتحان */
+function dpSpreadExamRevision(id) {
+  var ex = dpExamList().filter(function(x) { return x.id === id; })[0];
+  if (!ex) return;
+
+  var days = dpDaysToExam(ex.date);
+  if (days < 0) { showToast('الامتحان ده عدّى خلاص'); return; }
+
+  var limit = Math.min(days, 6);
+  var added = 0;
+
+  for (var i = 0; i <= limit; i++) {
+    var key = keyMinusDays(todayKey(), -i);
+    var day = ensureDay(key);
+    var exists = (day.tasks || []).some(function(t) { return t.examFor === ex.subject; });
+    if (exists) continue;
+
+    var mins = (days - i) <= 2 ? 45 : 30;
+    var t = dpAddTaskToDay(key, '📅 مراجعة ' + ex.subject, mins, 'study',
+      { desc: 'مراجعة قبل امتحان ' + shortDate(ex.date) });
+    if (t) { t.examFor = ex.subject; added++; }
+  }
+
+  saveState();
+  renderSchedule();
+  showToast(added ? '📅 وزّعت ' + added + ' مراجعة قبل ' + ex.subject : 'المراجعة متوزّعة خلاص');
   playTick();
 }
 
