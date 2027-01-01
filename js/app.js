@@ -1,5 +1,5 @@
 /* ============================================
-   ⚽ يومي v4.6 - Main App Logic
+   ⚽ يومي — Main App Logic
    ============================================ */
 
 'use strict';
@@ -7,7 +7,7 @@
 /* ============================================
    1. STATE
 ============================================ */
-var APP_VERSION = '4.6';
+var APP_VERSION = (typeof self !== 'undefined' && self.APP_VERSION) || 'dev';
 var STORAGE_KEY = 'yawmi_yawmi_v4';
 
 var defaultState = {
@@ -45,6 +45,7 @@ var defaultState = {
   week: {},
   homework: [],
   exams: [],
+  carried: {},
   activeDate: null,
   viewDate: null,
   missedDays: 0
@@ -1683,6 +1684,9 @@ function initApp() {
 
   var sd = $('streakDays');
   if (sd) sd.textContent = state.streak;
+
+  var verEl = $('appVersionLabel');
+  if (verEl) verEl.textContent = 'v' + APP_VERSION;
 
   var pv = $('pointsValue');
   if (pv) pv.textContent = state.totalPoints;

@@ -4,7 +4,8 @@
 ============================================ */
 'use strict';
 
-var CACHE = 'yawmi-4.6';
+importScripts('js/version.js');
+var CACHE = 'yawmi-' + (self.APP_VERSION || 'dev');
 
 var CORE = [
   './',

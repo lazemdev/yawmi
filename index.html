@@ -411,7 +411,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>© 2026 يومي — MIT License • <span id="siteVersion">الإصدار v4.6</span></span>
+    <span>© 2026 يومي — MIT License • <span id="siteVersion">الإصدار v<span id="siteVersionNum">4.7</span></span></span>
     <div class="footer-links">
       <a href="html/about.html">عن التطبيق</a>
       <a href="html/how_to_use.html">طريقة الاستخدام</a>
@@ -421,7 +421,12 @@
   </div>
 </footer>
 
+<script src="js/version.js"></script>
 <script>
+(function(){
+  var n = document.getElementById('siteVersionNum');
+  if (n && window.APP_VERSION) n.textContent = window.APP_VERSION;
+})();
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('./sw.js').catch(function() {});

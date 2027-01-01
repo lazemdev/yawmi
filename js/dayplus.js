@@ -1,5 +1,5 @@
 /* ============================================
-   ⚽ يومي v4.6 — الواجبات بموعد + المراجعة المستحقة + الامتحانات وخطة المراجعة
+   ⚽ يومي — الواجبات بموعد + المراجعة المستحقة + الامتحانات + اللي فات
    ملف صغير مستقل: مفيش مكتبات، ومفيش شغل تقيل على الموبايل
 ============================================ */
 
@@ -221,6 +221,112 @@ function dpPostponeHomework(id) {
   renderSchedule();
   showToast('📚 اتأجل لبكرة: ' + h.name);
   playTick();
+}
+
+/* ---------- اللي فات من غير ما خلصه ---------- */
+function dpCarriedMap() {
+  if (!state.carried || typeof state.carried !== 'object') state.carried = {};
+  return state.carried;
+}
+
+function dpIsWorkTask(t) {
+  if (!t) return false;
+  if (t.hwId || t.examFor) return true;
+  return t.category === 'study';
+}
+
+function dpMissedList(daysBack) {
+  daysBack = daysBack || 3;
+  var carried = dpCarriedMap();
+  var out = [];
+  for (var i = 1; i <= daysBack; i++) {
+    var key = keyMinusDays(todayKey(), i);
+    var day = getDay(key);
+    if (!day || !day.tasks) continue;
+    var done = day.completed || {};
+    day.tasks.forEach(function(t) {
+      if (!t || done[t.id]) return;
+      if (!dpIsWorkTask(t)) return;
+      if (carried[t.id]) return;
+      out.push({ key: key, task: t });
+    });
+  }
+  return out;
+}
+
+function renderMissedCard() {
+  var card = $('missedCard');
+  if (!card) return;
+
+  var missed = dpMissedList(3);
+  if (!missed.length) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+
+  var html = '<h2><span class="title-text">⏰ فات من غير ما تخلص</span></h2>' +
+    '<div class="hw-list">' + missed.slice(0, 5).map(function(m) {
+      return '<div class="hw-row">' +
+        '<div class="hw-main">' +
+          '<div class="hw-name">' + dpEsc(m.task.title) + '</div>' +
+          '<div class="hw-due">' + dpDayLabel(m.key) + ' • ' + formatTime12(m.task.start) + '</div>' +
+        '</div>' +
+        '<button class="hw-later" onclick="dpCarryTask(\'' + m.key + '\',\'' + m.task.id + '\')">← النهارده</button>' +
+      '</div>';
+    }).join('') + '</div>';
+
+  if (missed.length > 1) {
+    html += '<button class="btn btn-small" style="margin-top:10px;" onclick="dpCarryAll()">ضيف الكل لخطة النهارده</button>';
+  }
+
+  card.innerHTML = html;
+}
+
+function dpCarryTask(fromKey, taskId) {
+  var day = getDay(fromKey);
+  if (!day || !day.tasks) return;
+  var src = day.tasks.filter(function(t) { return t.id === taskId; })[0];
+  if (!src) return;
+
+  var carried = dpCarriedMap();
+  if (carried[taskId]) { showToast('اتنقلت خلاص'); return; }
+
+  var mins = Math.max(15, (src.endMin || 0) - (src.startMin || 0) || 30);
+  var t = dpAddTaskToDay(todayKey(), src.title, mins, src.category || 'study',
+    { desc: src.desc || ('فات من ' + dpDayLabel(fromKey)) });
+  if (!t) return;
+  t.carriedFrom = fromKey;
+  if (src.hwId) t.hwId = src.hwId;
+  if (src.examFor) t.examFor = src.examFor;
+
+  carried[taskId] = todayKey();
+  saveState();
+  renderSchedule();
+  showToast('⏰ اتنقلت لخطة النهارده: ' + src.title);
+  playTick();
+}
+
+function dpCarryAll() {
+  var missed = dpMissedList(3);
+  if (!missed.length) return;
+  var n = 0;
+  missed.slice(0, 8).forEach(function(m) {
+    var day = getDay(m.key);
+    if (!day) return;
+    var src = m.task;
+    var carried = dpCarriedMap();
+    if (carried[src.id]) return;
+    var mins = Math.max(15, (src.endMin || 0) - (src.startMin || 0) || 30);
+    var t = dpAddTaskToDay(todayKey(), src.title, mins, src.category || 'study',
+      { desc: src.desc || ('فات من ' + dpDayLabel(m.key)) });
+    if (!t) return;
+    t.carriedFrom = m.key;
+    if (src.hwId) t.hwId = src.hwId;
+    if (src.examFor) t.examFor = src.examFor;
+    carried[src.id] = todayKey();
+    n++;
+  });
+  saveState();
+  renderSchedule();
+  showToast(n ? '⏰ ضفت ' + n + ' مهمة لخطة النهارده' : 'مفيش حاجة تتنقل');
 }
 
 /* ---------- الامتحانات القريبة ---------- */
@@ -571,7 +677,7 @@ var _dpRenderSchedule = renderSchedule;
 renderSchedule = function() {
   try { dpSyncDay(viewDayKey() || todayKey()); } catch (e) {}
   _dpRenderSchedule.apply(null, arguments);
-  try { renderExamCard(); renderHomeworkCard(); renderQuranDueCard(); dpDecorateDelete(); } catch (e) {}
+  try { renderMissedCard(); renderExamCard(); renderHomeworkCard(); renderQuranDueCard(); dpDecorateDelete(); } catch (e) {}
 };
 
 var _dpGenerate = generateSchedule;
@@ -589,5 +695,5 @@ startQuickPlan = function() {
 };
 
 document.addEventListener('DOMContentLoaded', function() {
-  try { renderExamCard(); renderHomeworkCard(); renderQuranDueCard(); } catch (e) {}
+  try { renderMissedCard(); renderExamCard(); renderHomeworkCard(); renderQuranDueCard(); } catch (e) {}
 });
