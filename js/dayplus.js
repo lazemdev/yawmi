@@ -223,6 +223,48 @@ function dpPostponeHomework(id) {
   playTick();
 }
 
+/* ---------- حصص المدرسة النهارده ---------- */
+function dpSchoolMap() {
+  if (!state.inputs || typeof state.inputs !== 'object') return {};
+  if (!state.inputs.school || typeof state.inputs.school !== 'object') state.inputs.school = {};
+  return state.inputs.school;
+}
+
+function dpSubjectsFor(key) {
+  var map = dpSchoolMap();
+  var dow = keyToDate(key).getDay();
+  return dpSplitSubjects(map[String(dow)] || '');
+}
+
+function renderSchoolCard() {
+  var card = $('schoolCard');
+  if (!card) return;
+
+  var today = todayKey();
+  var tomorrow = keyMinusDays(today, -1);
+  var now = dpSubjectsFor(today);
+  var next = dpSubjectsFor(tomorrow);
+
+  if (!now.length && !next.length) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+
+  var html = '<h2><span class="title-text">🏫 حصص النهارده</span></h2>';
+
+  if (now.length) {
+    html += '<div class="class-chips">' + now.map(function(s, i) {
+      return '<span class="class-chip"><b>' + (i + 1) + '</b>' + dpEsc(s) + '</span>';
+    }).join('') + '</div>';
+  } else {
+    html += '<p class="hw-empty">مفيش حصص مسجّلة النهارده.</p>';
+  }
+
+  if (next.length) {
+    html += '<p class="class-next">🎒 بكرة: ' + next.map(function(s) { return dpEsc(s); }).join(' · ') + '</p>';
+  }
+
+  card.innerHTML = html;
+}
+
 /* ---------- اللي فات من غير ما خلصه ---------- */
 function dpCarriedMap() {
   if (!state.carried || typeof state.carried !== 'object') state.carried = {};
@@ -677,7 +719,7 @@ var _dpRenderSchedule = renderSchedule;
 renderSchedule = function() {
   try { dpSyncDay(viewDayKey() || todayKey()); } catch (e) {}
   _dpRenderSchedule.apply(null, arguments);
-  try { renderMissedCard(); renderExamCard(); renderHomeworkCard(); renderQuranDueCard(); dpDecorateDelete(); } catch (e) {}
+  try { renderSchoolCard(); renderMissedCard(); renderExamCard(); renderHomeworkCard(); renderQuranDueCard(); dpDecorateDelete(); } catch (e) {}
 };
 
 var _dpGenerate = generateSchedule;
@@ -695,5 +737,5 @@ startQuickPlan = function() {
 };
 
 document.addEventListener('DOMContentLoaded', function() {
-  try { renderMissedCard(); renderExamCard(); renderHomeworkCard(); renderQuranDueCard(); } catch (e) {}
+  try { renderSchoolCard(); renderMissedCard(); renderExamCard(); renderHomeworkCard(); renderQuranDueCard(); } catch (e) {}
 });

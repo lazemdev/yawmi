@@ -1642,3 +1642,48 @@ body.dark .hw-add { background: #1b1e29; }
 body.dark .exam-row { background: #16181f; }
 body.dark .exam-row.soon { background: #2a1a1a; border-color: #6b3030; }
 body.dark .exam-rev { background: #1b1e29; }
+
+/* ---------- جدول الحصص (v4.8) ---------- */
+.school-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.school-row label {
+  flex: 0 0 62px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.school-row input {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+  font-size: 13px;
+  padding: 9px 10px;
+}
+.class-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.class-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-soft, #eef1ff);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+.class-chip b {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--primary);
+  background: #fff;
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+.class-next {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+body.dark .class-chip { background: #1b1e29; }
+body.dark .class-chip b { background: #262a38; }

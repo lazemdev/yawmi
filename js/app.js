@@ -15,7 +15,7 @@ var defaultState = {
   inputs: {
     wakeUp: '06:00', schoolStart: '07:00', schoolEnd: '14:30',
     trainingTime: '17:00', trainingDuration: 90, trainingType: 'agility',
-    homeworks: [], quranRecent: 2, quranOld: 1, quranNew: 1
+    homeworks: [], school: {}, quranRecent: 2, quranOld: 1, quranNew: 1
   },
   schedule: [],
   completed: {},
@@ -446,6 +446,41 @@ function collectExams() {
   return out;
 }
 
+/* ---- جدول الحصص ---- */
+var SCHOOL_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+function dpSplitSubjects(str) {
+  return String(str || '').split(/[،,\n]+/).map(function(x) { return x.trim(); })
+    .filter(function(x) { return !!x; });
+}
+
+function addSchoolRows() {
+  var box = $('schoolList');
+  if (!box) return;
+  box.innerHTML = '';
+  var saved = (state.inputs && state.inputs.school) || {};
+
+  SCHOOL_DAYS.forEach(function(name, idx) {
+    var row = document.createElement('div');
+    row.className = 'school-row';
+    row.innerHTML =
+      '<label>' + name + '</label>' +
+      '<input type="text" class="school-day" data-dow="' + idx + '" ' +
+        'placeholder="مثال: رياضيات، عربي، علوم" value="' + (saved[String(idx)] || '') + '">';
+    box.appendChild(row);
+  });
+}
+
+function collectSchool() {
+  var out = {};
+  document.querySelectorAll('.school-day').forEach(function(el) {
+    var dow = el.getAttribute('data-dow');
+    var val = el.value.trim();
+    if (val) out[dow] = val;
+  });
+  return out;
+}
+
 /* ============================================
    6. WEATHER
 ============================================ */
@@ -524,6 +559,7 @@ function readFormInputs() {
   };
   var homeworks = $('homeworkList') ? collectHomeworks() : (fb.homeworks || []);
   var exams = $('examList') ? collectExams() : (fb.exams || []);
+  var school = $('schoolList') ? collectSchool() : (fb.school || {});
 
   return {
     wakeUp: getVal('wakeUp', fb.wakeUp),
@@ -534,6 +570,7 @@ function readFormInputs() {
     trainingType: getVal('trainingType', fb.trainingType || 'agility'),
     homeworks: homeworks,
     exams: exams,
+    school: school,
     quranRecent: parseInt(getVal('quranRecent', fb.quranRecent), 10) || 0,
     quranOld: parseInt(getVal('quranOld', fb.quranOld), 10) || 0,
     quranNew: parseInt(getVal('quranNew', fb.quranNew), 10) || 0
@@ -1485,6 +1522,8 @@ function backToInput() {
     }
   }
 
+  addSchoolRows();
+
   var exList = $('examList');
   if (exList) {
     exList.innerHTML = '';
@@ -1728,6 +1767,8 @@ function initApp() {
       addHomework();
     }
   }
+
+  addSchoolRows();
 
   var exList = $('examList');
   if (exList) {
